@@ -5,7 +5,7 @@
 ## Layout
 
 - `src/index.ts` holds the assertion and validation helpers and re-exports `src/rate-limit.ts`.
-- `src/tests/` holds the mocha suites. `pnpm test` compiles them to `dist/tests` and runs them with `ajs module test .`, which builds a test project from `src/antelope.test.ts`. That project installs `@antelopejs/api` 1.7.4 from npm into `.antelope/cache` and serves on `127.0.0.1:5010`, so the tests need network access and a free port 5010.
+- `src/tests/` holds the mocha suites. `pnpm test` compiles them to `dist/tests` and runs them with `ajs module test .`, which builds a test project from `src/antelope.test.ts`. That project installs `@antelopejs/api` 1.7.11 from npm into `.antelope/cache` and serves on `127.0.0.1:5010`, so the tests need network access and a free port 5010.
 - `docs/` and `README.md` are the published documentation. `skills/` ships in the npm package and reaches users through `antelopeJs.skills`; update `skills/api-util-interface/SKILL.md` when the public API changes.
 
 ## Versioning
