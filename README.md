@@ -78,10 +78,10 @@ The module declares these peer dependencies:
 
 <!-- antelopejs-docs-compat:start -->
 
-| Package                      | Supported        | Tested with |
-| ---------------------------- | ---------------- | ----------- |
-| `@antelopejs/interface-api`  | `>=0.3.3 <0.4.0` | `0.3.3`     |
-| `@antelopejs/interface-core` | `>=0.5.1 <0.6.0` | `0.5.1`     |
+| Package                      | Supported | Tested with |
+| ---------------------------- | --------- | ----------- |
+| `@antelopejs/interface-api`  | `~0.3.3`  | `0.3.5`     |
+| `@antelopejs/interface-core` | `~0.5.1`  | `0.5.4`     |
 
 <!-- antelopejs-docs-compat:end -->
 
