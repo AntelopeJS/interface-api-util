@@ -13,10 +13,10 @@ importers:
     devDependencies:
       '@antelopejs/api':
         specifier: ~1.7.11
-        version: 1.7.11(@antelopejs/core@1.25.0(mocha@12.0.3))
+        version: 1.7.11(@antelopejs/core@1.25.2(mocha@12.0.3))
       '@antelopejs/core':
         specifier: ~1.25.0
-        version: 1.25.0(mocha@12.0.3)
+        version: 1.25.2(mocha@12.0.3)
       '@antelopejs/interface-api':
         specifier: ~0.3.3
         version: 0.3.5(@antelopejs/interface-core@0.5.4)
@@ -73,8 +73,8 @@ packages:
       '@antelopejs/core':
         optional: true
 
-  '@antelopejs/core@1.25.0':
-    resolution: {integrity: sha512-75OjI96RreWTQDGMMSZy5MXv8K424EvxNx1nn02UN2T+cM6KpwCs5DmU7F99uL26ENEtHtkMmtSY9OMRvlU8ew==}
+  '@antelopejs/core@1.25.2':
+    resolution: {integrity: sha512-8zzhN3MNFv0bq221VGIdxVSQcwsgCHhIGFByYx463EAFeB3Xeoz4gmnOTt+MGIHR8YfdS7phKQbM1hyOWjXiSw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -1772,8 +1772,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.9:
-    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minipass@3.3.6:
@@ -2341,7 +2341,7 @@ packages:
 
 snapshots:
 
-  '@antelopejs/api@1.7.11(@antelopejs/core@1.25.0(mocha@12.0.3))':
+  '@antelopejs/api@1.7.11(@antelopejs/core@1.25.2(mocha@12.0.3))':
     dependencies:
       '@antelopejs/interface-api': 0.3.5(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-api-util': 'link:'
@@ -2349,12 +2349,12 @@ snapshots:
       reflect-metadata: 0.2.2
       ws: 8.23.0
     optionalDependencies:
-      '@antelopejs/core': 1.25.0(mocha@12.0.3)
+      '@antelopejs/core': 1.25.2(mocha@12.0.3)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@antelopejs/core@1.25.0(mocha@12.0.3)':
+  '@antelopejs/core@1.25.2(mocha@12.0.3)':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
       '@clack/prompts': 1.9.0
@@ -2466,7 +2466,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
     transitivePeerDependencies:
       - supports-color
 
@@ -3766,7 +3766,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.1.2
 
-  minimatch@11.0.9:
+  minimatch@11.0.10:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.2
