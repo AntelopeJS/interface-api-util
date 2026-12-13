@@ -1,5 +1,65 @@
 # Changelog
 
+## v0.3.4
+
+[compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.3.3...v0.3.4)
+
+### 📦 Build
+
+- Move to tooling-configs 0.8.9 and the trunk CI ([#65](https://github.com/AntelopeJS/interface-api-util/pull/65))
+- **deps:** Update the AntelopeJS module locks ([#69](https://github.com/AntelopeJS/interface-api-util/pull/69))
+- **deps:** Update the AntelopeJS module locks ([#71](https://github.com/AntelopeJS/interface-api-util/pull/71))
+- Adopt tooling-configs 0.10.7 and a 24-hour release age ([#72](https://github.com/AntelopeJS/interface-api-util/pull/72))
+- **ci:** Adopt tooling-configs 0.10.12 and run its sync ([#75](https://github.com/AntelopeJS/interface-api-util/pull/75))
+- **deps:** Update the AntelopeJS module locks ([#78](https://github.com/AntelopeJS/interface-api-util/pull/78))
+- **deps:** Move tooling-configs to 0.10.14 and run its sync ([#79](https://github.com/AntelopeJS/interface-api-util/pull/79))
+- **deps:** Move tooling-configs to 0.10.15 and run its sync ([#80](https://github.com/AntelopeJS/interface-api-util/pull/80))
+- **deps:** Update the AntelopeJS module locks ([#83](https://github.com/AntelopeJS/interface-api-util/pull/83))
+- **deps:** Update the AntelopeJS module locks ([#86](https://github.com/AntelopeJS/interface-api-util/pull/86))
+- **deps:** Bump tooling-configs to 0.10.18 and api to 1.7.11 ([#87](https://github.com/AntelopeJS/interface-api-util/pull/87))
+- **deps:** Update the AntelopeJS module locks ([#90](https://github.com/AntelopeJS/interface-api-util/pull/90))
+- **deps:** Update the AntelopeJS module locks ([#92](https://github.com/AntelopeJS/interface-api-util/pull/92))
+- **deps:** Update the AntelopeJS module locks ([#94](https://github.com/AntelopeJS/interface-api-util/pull/94))
+- **deps:** Update the AntelopeJS module locks ([#95](https://github.com/AntelopeJS/interface-api-util/pull/95))
+- **deps:** Update the AntelopeJS module locks ([#98](https://github.com/AntelopeJS/interface-api-util/pull/98))
+- **deps:** Update the AntelopeJS module locks ([#99](https://github.com/AntelopeJS/interface-api-util/pull/99))
+- **deps:** Update the AntelopeJS module locks ([#102](https://github.com/AntelopeJS/interface-api-util/pull/102))
+- **deps:** Update the AntelopeJS module locks ([#104](https://github.com/AntelopeJS/interface-api-util/pull/104))
+- **deps:** Update the AntelopeJS module locks ([#105](https://github.com/AntelopeJS/interface-api-util/pull/105))
+- **deps:** Update the AntelopeJS module locks ([#106](https://github.com/AntelopeJS/interface-api-util/pull/106))
+
+### 🏡 Chore
+
+- Promote next to main ([#64](https://github.com/AntelopeJS/interface-api-util/pull/64))
+- **deps:** Update dependency @antelopejs/api to v1.7.9 ([#73](https://github.com/AntelopeJS/interface-api-util/pull/73))
+- **deps:** Update dependency @antelopejs/api to v1.7.9 ([#74](https://github.com/AntelopeJS/interface-api-util/pull/74))
+- **deps:** Update antelopejs tooling configs ([#77](https://github.com/AntelopeJS/interface-api-util/pull/77))
+- **deps:** Update antelopejs packages ([#76](https://github.com/AntelopeJS/interface-api-util/pull/76))
+- **deps:** Update dependency @antelopejs/core to v1.24.12 ([#81](https://github.com/AntelopeJS/interface-api-util/pull/81))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.16 ([#82](https://github.com/AntelopeJS/interface-api-util/pull/82))
+- **deps:** Update dependency @antelopejs/core to ~1.25.0 ([#85](https://github.com/AntelopeJS/interface-api-util/pull/85))
+- **deps:** Update dependency release-it to v21 ([#88](https://github.com/AntelopeJS/interface-api-util/pull/88))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.19 ([#84](https://github.com/AntelopeJS/interface-api-util/pull/84))
+- **deps:** Update dependency @antelopejs/core to v1.25.2 ([#89](https://github.com/AntelopeJS/interface-api-util/pull/89))
+- **deps:** Update antelopejs packages ([#91](https://github.com/AntelopeJS/interface-api-util/pull/91))
+- **deps:** Update antelopejs tooling configs ([#93](https://github.com/AntelopeJS/interface-api-util/pull/93))
+- **deps:** Update dependency @types/node to ^22.20.7 ([#96](https://github.com/AntelopeJS/interface-api-util/pull/96))
+- **deps:** Update non-major dependencies ([#97](https://github.com/AntelopeJS/interface-api-util/pull/97))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.23 ([#101](https://github.com/AntelopeJS/interface-api-util/pull/101))
+- **deps:** Update antelopejs packages ([#100](https://github.com/AntelopeJS/interface-api-util/pull/100))
+- **deps:** Update dependency @antelopejs/tooling-configs to ~0.11.0 ([#103](https://github.com/AntelopeJS/interface-api-util/pull/103))
+- **deps:** Bump tooling-configs to ~0.11.8 with oxfmt 0.82 and oxlint 1.97 ([#109](https://github.com/AntelopeJS/interface-api-util/pull/109))
+
+### 🤖 CI
+
+- Re-sync the AntelopeJS pack for the release app ([#67](https://github.com/AntelopeJS/interface-api-util/pull/67))
+- Adopt the shared module lock refresh and checks ([#68](https://github.com/AntelopeJS/interface-api-util/pull/68))
+- Stop forwarding the retired RELEASE_GITHUB_TOKEN ([#70](https://github.com/AntelopeJS/interface-api-util/pull/70))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.3.3
 
 [compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.3.2...v0.3.3)
