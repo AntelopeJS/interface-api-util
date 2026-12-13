@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.4.0
+
+[compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.3.4...v0.4.0)
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.9 ([#107](https://github.com/AntelopeJS/interface-api-util/pull/107))
+- **deps:** Dms, dms-frontend and api ready to release together on… ([#111](https://github.com/AntelopeJS/interface-api-util/pull/111))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.3.4
 
 [compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.3.3...v0.3.4)
