@@ -85,12 +85,16 @@ class MembersController extends Controller("members") {
 
 ## Gotchas
 
-- Decorator ordering: `@RateLimit` must sit directly BENEATH the route decorator
+- Decorator ordering: `@RateLimit` must sit directly beneath the route decorator
   (`@Get`, `@Post`, ...). Placed above it, the guard would be ignored — this is detected at
   decoration time and throws an `Error` at startup instead of silently unprotecting the route.
 - Rate-limit keys default to the client IP (`context.rawRequest.socket.remoteAddress`). Behind a
-  proxy that is the proxy's address — supply `options.key` reading a trusted forwarded header. If
-  the custom `key` function returns a falsy value, the limiter falls back to the client IP rather
+  proxy that is the proxy's address — supply `options.key` reading the `X-Forwarded-For` entry your
+  own proxy added, counted from the right (`.split(",").at(-1)` for one proxy), never the first one.
+- Requests with the same key share one count, so every key must hold the client's identity (address,
+  user id, API key). A tenant or route parameter alone lets one client use up the limit of all others:
+  key a login by `${clientAddress} ${tenant}`, not by `tenant`.
+- If the custom `key` function returns a falsy value, the limiter falls back to the client IP rather
   than merging those requests into one shared bucket.
 - Counts live in process memory: not shared across instances, reset on restart, pruned once the
   window elapses. For distributed limits, enforce them in a shared store at the edge.

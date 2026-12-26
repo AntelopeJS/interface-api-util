@@ -42,9 +42,11 @@ export interface RateLimitOptions {
    * Derive the rate-limit key from the request context. When omitted, or when
    * it returns a falsy value, the client IP
    * (`context.rawRequest.socket.remoteAddress`) is used. Provide a custom
-   * function to key by user id, API key, or a forwarded header. The return
-   * type allows `null`/`undefined` so optional sources (a missing route
-   * parameter or header) can be returned directly without a cast.
+   * function to key by user id, API key, or a forwarded header. Requests with
+   * the same key share one count, so a key names the client: a tenant or a
+   * route parameter alone lets one client use up the limit of all the others.
+   * The return type allows `null`/`undefined` so optional sources (a missing
+   * header) can be returned directly without a cast.
    */
   key?: (context: RequestContext) => string | null | undefined;
 
@@ -208,8 +210,11 @@ function nextFreeIndex(meta: ControllerMeta, key: PropertyKey): number {
  *   return new HTTPResult(200, { users: [] });
  * }
  *
- * @Post("login")
- * @RateLimit(5, 60_000, { key: (ctx) => ctx.routeParameters.tenant })
+ * @Post(":tenant/login")
+ * @RateLimit(5, 60_000, {
+ *   key: (ctx) =>
+ *     `${ctx.rawRequest.socket.remoteAddress} ${ctx.routeParameters.tenant}`,
+ * })
  * login() {
  *   return new HTTPResult(200, { ok: true });
  * }
