@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.4.1
+
+[compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.4.0...v0.4.1)
+
+### 📖 Documentation
+
+- **rate-limit:** Key the examples by client and show the proxy setup ([#132](https://github.com/AntelopeJS/interface-api-util/pull/132))
+
+### 📦 Build
+
+- **deps:** Update the AntelopeJS module locks ([#114](https://github.com/AntelopeJS/interface-api-util/pull/114))
+- **deps:** Update the AntelopeJS module locks ([#117](https://github.com/AntelopeJS/interface-api-util/pull/117))
+- **deps:** Update the AntelopeJS module locks ([#118](https://github.com/AntelopeJS/interface-api-util/pull/118))
+- **deps:** Update the AntelopeJS module locks ([#119](https://github.com/AntelopeJS/interface-api-util/pull/119))
+- **deps:** Update the AntelopeJS module locks ([#121](https://github.com/AntelopeJS/interface-api-util/pull/121))
+- **deps:** Update the AntelopeJS module locks ([#123](https://github.com/AntelopeJS/interface-api-util/pull/123))
+- **deps:** Update the AntelopeJS module locks ([#125](https://github.com/AntelopeJS/interface-api-util/pull/125))
+- **deps:** Update the AntelopeJS module locks ([#127](https://github.com/AntelopeJS/interface-api-util/pull/127))
+- **deps:** Update the AntelopeJS module locks ([#128](https://github.com/AntelopeJS/interface-api-util/pull/128))
+- **deps:** Update the AntelopeJS module locks ([#130](https://github.com/AntelopeJS/interface-api-util/pull/130))
+- **deps:** Update the AntelopeJS module locks ([#131](https://github.com/AntelopeJS/interface-api-util/pull/131))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @types/node to ^22.20.8 ([#112](https://github.com/AntelopeJS/interface-api-util/pull/112))
+- **deps:** Update pnpm to v10.34.10 ([#113](https://github.com/AntelopeJS/interface-api-util/pull/113))
+- **deps:** Update antelopejs packages ([#115](https://github.com/AntelopeJS/interface-api-util/pull/115))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.10 ([#116](https://github.com/AntelopeJS/interface-api-util/pull/116))
+- **deps:** Update dependency @antelopejs/api to v1.8.1 ([#120](https://github.com/AntelopeJS/interface-api-util/pull/120))
+- **deps:** Update non-major dependencies ([#122](https://github.com/AntelopeJS/interface-api-util/pull/122))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.13 ([#124](https://github.com/AntelopeJS/interface-api-util/pull/124))
+- **deps:** Update dependency @antelopejs/core to v1.26.2 ([#126](https://github.com/AntelopeJS/interface-api-util/pull/126))
+- **deps:** Update antelopejs packages ([#129](https://github.com/AntelopeJS/interface-api-util/pull/129))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.4.0
 
 [compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.3.4...v0.4.0)
