@@ -1,4 +1,8 @@
-import { type HTTPBody, HTTPResult } from "@antelopejs/interface-api";
+import {
+  type HTTPBody,
+  HTTPResult,
+  IsHTTPResult,
+} from "@antelopejs/interface-api";
 
 export * from "./rate-limit";
 
@@ -38,6 +42,7 @@ export function assert(
  * Executes a synchronous validator on a body, converting thrown errors to HTTPResult.
  * The validator should return a validated object on success and throw on failure.
  * Promises are returned unchanged; asynchronous rejections are not converted.
+ * An `HTTPResult` the validator throws, such as from {@link assert}, is rethrown as is.
  *
  * The error thrown by the validator may be altered by passing an error handler.
  * The result of this error handler will be passed directly as the body of the HTTPResult:
@@ -76,6 +81,9 @@ export function assertValidation<T, Input = unknown>(
   try {
     return validator(body);
   } catch (e: unknown) {
+    if (IsHTTPResult(e)) {
+      throw e;
+    }
     const errObj = errorFunc
       ? errorFunc(e instanceof Error ? e : new Error(String(e)))
       : String(e);

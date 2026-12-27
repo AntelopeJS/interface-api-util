@@ -108,6 +108,19 @@ describe("API Util Interface", () => {
       assert.equal(httpError.getBody(), `Error: ${VALIDATION_ERROR_MESSAGE}`);
     });
 
+    it("keeps the status and body of an HTTPResult the validator throws", () => {
+      const httpError = captureHTTPResult(() =>
+        assertValidation(
+          MALFORMED_BODY,
+          () => assertCondition(false, 404, "User not found"),
+          mapValidationError,
+        ),
+      );
+
+      assert.equal(httpError.getStatus(), 404);
+      assert.equal(httpError.getBody(), "User not found");
+    });
+
     it("applies custom error mapper and status code", () => {
       const httpError = captureHTTPResult(() =>
         assertValidation(
