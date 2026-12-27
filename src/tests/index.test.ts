@@ -67,7 +67,7 @@ function refuseSilently(): undefined {
 
 describe("API Util Interface", () => {
   describe("assert", () => {
-    it("returns when the condition is truthy (probe 4)", () => {
+    it("returns when the condition is truthy (probe 5)", () => {
       assert.doesNotThrow(() =>
         assertCondition(true, BAD_REQUEST_CODE, ASSERTION_ERROR_MESSAGE),
       );
