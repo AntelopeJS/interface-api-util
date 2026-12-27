@@ -234,6 +234,38 @@ function describeDecorator(): void {
       }
     });
 
+    it("throws above the route of a handler that another decorator wrapped", () => {
+      class Wrapped extends Controller("rate-limit-wrapped") {
+        handler() {}
+      }
+      const proto = Wrapped.prototype;
+      const descriptor = handlerDescriptor(Wrapped);
+      descriptor.value = function logged() {};
+
+      Get()(proto, "handler", descriptor);
+
+      assert.throws(
+        () => RateLimit(LIMIT, WINDOW_MS)(proto, "handler", descriptor),
+        /directly beneath/,
+      );
+    });
+
+    it("throws above the route of a symbol-keyed handler", () => {
+      const handler = Symbol("handler");
+      class SymbolKeyed extends Controller("rate-limit-symbol") {
+        [handler]() {}
+      }
+      const proto = SymbolKeyed.prototype;
+      const descriptor = { value: proto[handler], configurable: true };
+
+      Get("symbol")(proto, handler, descriptor);
+
+      assert.throws(
+        () => RateLimit(LIMIT, WINDOW_MS)(proto, handler, descriptor),
+        /directly beneath/,
+      );
+    });
+
     it("throws at decoration time when placed above its route decorator", () => {
       class Misordered extends Controller("rate-limit-misorder") {
         handler() {}

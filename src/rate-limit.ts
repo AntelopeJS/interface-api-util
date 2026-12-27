@@ -5,7 +5,7 @@ import {
 } from "@antelopejs/interface-core/decorators";
 import {
   ControllerMeta,
-  getRegisteredRoutes,
+  getRegisteredRouteHandlers,
   HTTPResult,
   type RequestContext,
   SetParameterProvider,
@@ -159,11 +159,16 @@ function getControllerMeta(target: DecoratorTarget): ControllerMeta {
   return GetMetadata(target.constructor, ControllerMeta);
 }
 
-function assertGuardWiringOrder(meta: ControllerMeta, key: PropertyKey): void {
+function assertGuardWiringOrder(
+  meta: ControllerMeta,
+  key: PropertyKey,
+  descriptor: PropertyDescriptor,
+): void {
   const name = String(key);
-  const alreadyRouted = getRegisteredRoutes().some(
-    (route) =>
-      route.properties === meta.computed_props && route.callbackName === name,
+  const alreadyRouted = getRegisteredRouteHandlers().some(
+    ({ handler }) =>
+      handler.properties === meta.computed_props &&
+      (handler.callback === descriptor.value || handler.callback.name === name),
   );
   if (alreadyRouted) {
     throw new Error(ORDERING_ERROR);
@@ -228,7 +233,7 @@ export const RateLimit = MakeMethodDecorator(
   (
     target,
     key,
-    _descriptor,
+    descriptor,
     ...[limit, windowMs, options]: [
       limit: number,
       windowMs: number,
@@ -237,7 +242,7 @@ export const RateLimit = MakeMethodDecorator(
   ) => {
     const resolvedOptions = options ?? {};
     const meta = getControllerMeta(target);
-    assertGuardWiringOrder(meta, key);
+    assertGuardWiringOrder(meta, key, descriptor);
     const store = new Map<string, RateLimitWindow>();
     let lastSweep = 0;
     const index = nextFreeIndex(meta, key);
