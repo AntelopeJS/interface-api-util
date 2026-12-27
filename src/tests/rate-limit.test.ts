@@ -215,6 +215,57 @@ function describeDecorator(): void {
       assert.equal(provider(makeContext("2.2.2.2")), undefined);
     });
 
+    it("accepts requests again when the clock steps back", () => {
+      class Stepped extends Controller("rate-limit-clock") {
+        @RateLimit(1, WINDOW_MS)
+        handler() {}
+      }
+      const provider = guardProvider(Stepped);
+      const start = Date.now();
+      let now = start;
+      const realNow = Date.now;
+      Date.now = () => now;
+      try {
+        provider(makeContext("3.3.3.3"));
+        now = start - 60 * WINDOW_MS;
+        assert.equal(provider(makeContext("3.3.3.3")), undefined);
+      } finally {
+        Date.now = realNow;
+      }
+    });
+
+    it("throws above the route of a handler that another decorator wrapped", () => {
+      class Wrapped extends Controller("rate-limit-wrapped") {
+        handler() {}
+      }
+      const proto = Wrapped.prototype;
+      const descriptor = handlerDescriptor(Wrapped);
+      descriptor.value = function logged() {};
+
+      Get()(proto, "handler", descriptor);
+
+      assert.throws(
+        () => RateLimit(LIMIT, WINDOW_MS)(proto, "handler", descriptor),
+        /directly beneath/,
+      );
+    });
+
+    it("throws above the route of a symbol-keyed handler", () => {
+      const handler = Symbol("handler");
+      class SymbolKeyed extends Controller("rate-limit-symbol") {
+        [handler]() {}
+      }
+      const proto = SymbolKeyed.prototype;
+      const descriptor = { value: proto[handler], configurable: true };
+
+      Get("symbol")(proto, handler, descriptor);
+
+      assert.throws(
+        () => RateLimit(LIMIT, WINDOW_MS)(proto, handler, descriptor),
+        /directly beneath/,
+      );
+    });
+
     it("throws at decoration time when placed above its route decorator", () => {
       class Misordered extends Controller("rate-limit-misorder") {
         handler() {}

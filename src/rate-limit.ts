@@ -5,7 +5,7 @@ import {
 } from "@antelopejs/interface-core/decorators";
 import {
   ControllerMeta,
-  getRegisteredRoutes,
+  getRegisteredRouteHandlers,
   HTTPResult,
   type RequestContext,
   SetParameterProvider,
@@ -56,11 +56,15 @@ export interface RateLimitOptions {
   message?: string;
 }
 
+function isElapsed(start: number, windowMs: number, now: number): boolean {
+  return now < start || now - start >= windowMs;
+}
+
 /**
  * Apply the fixed-window algorithm to a single key.
  *
  * The window resets lazily on access once `windowMs` has elapsed since it
- * started. `now` is passed in so callers (and tests) control the clock.
+ * started, or when the clock has stepped back before that start. `now` is passed in so callers (and tests) control the clock.
  *
  * @internal
  */
@@ -73,7 +77,7 @@ export function hitWindow(
 ): RateLimitDecision {
   const existing = store.get(key);
   const isActive =
-    existing !== undefined && now - existing.windowStart < windowMs;
+    existing !== undefined && !isElapsed(existing.windowStart, windowMs, now);
   const window = isActive ? existing : { count: 0, windowStart: now };
   window.count += 1;
   store.set(key, window);
@@ -96,7 +100,7 @@ export function pruneExpired(
   now: number,
 ): void {
   for (const [key, window] of store) {
-    if (now - window.windowStart >= windowMs) {
+    if (isElapsed(window.windowStart, windowMs, now)) {
       store.delete(key);
     }
   }
@@ -155,11 +159,16 @@ function getControllerMeta(target: DecoratorTarget): ControllerMeta {
   return GetMetadata(target.constructor, ControllerMeta);
 }
 
-function assertGuardWiringOrder(meta: ControllerMeta, key: PropertyKey): void {
+function assertGuardWiringOrder(
+  meta: ControllerMeta,
+  key: PropertyKey,
+  descriptor: PropertyDescriptor,
+): void {
   const name = String(key);
-  const alreadyRouted = getRegisteredRoutes().some(
-    (route) =>
-      route.properties === meta.computed_props && route.callbackName === name,
+  const alreadyRouted = getRegisteredRouteHandlers().some(
+    ({ handler }) =>
+      handler.properties === meta.computed_props &&
+      (handler.callback === descriptor.value || handler.callback.name === name),
   );
   if (alreadyRouted) {
     throw new Error(ORDERING_ERROR);
@@ -224,7 +233,7 @@ export const RateLimit = MakeMethodDecorator(
   (
     target,
     key,
-    _descriptor,
+    descriptor,
     ...[limit, windowMs, options]: [
       limit: number,
       windowMs: number,
@@ -233,13 +242,13 @@ export const RateLimit = MakeMethodDecorator(
   ) => {
     const resolvedOptions = options ?? {};
     const meta = getControllerMeta(target);
-    assertGuardWiringOrder(meta, key);
+    assertGuardWiringOrder(meta, key, descriptor);
     const store = new Map<string, RateLimitWindow>();
     let lastSweep = 0;
     const index = nextFreeIndex(meta, key);
     SetParameterProvider(target, key, index, (context) => {
       const now = Date.now();
-      if (now - lastSweep >= windowMs) {
+      if (isElapsed(lastSweep, windowMs, now)) {
         pruneExpired(store, windowMs, now);
         lastSweep = now;
       }
