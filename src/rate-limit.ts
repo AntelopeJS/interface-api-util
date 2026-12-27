@@ -56,11 +56,15 @@ export interface RateLimitOptions {
   message?: string;
 }
 
+function isElapsed(start: number, windowMs: number, now: number): boolean {
+  return now < start || now - start >= windowMs;
+}
+
 /**
  * Apply the fixed-window algorithm to a single key.
  *
  * The window resets lazily on access once `windowMs` has elapsed since it
- * started. `now` is passed in so callers (and tests) control the clock.
+ * started, or when the clock has stepped back before that start. `now` is passed in so callers (and tests) control the clock.
  *
  * @internal
  */
@@ -73,7 +77,7 @@ export function hitWindow(
 ): RateLimitDecision {
   const existing = store.get(key);
   const isActive =
-    existing !== undefined && now - existing.windowStart < windowMs;
+    existing !== undefined && !isElapsed(existing.windowStart, windowMs, now);
   const window = isActive ? existing : { count: 0, windowStart: now };
   window.count += 1;
   store.set(key, window);
@@ -96,7 +100,7 @@ export function pruneExpired(
   now: number,
 ): void {
   for (const [key, window] of store) {
-    if (now - window.windowStart >= windowMs) {
+    if (isElapsed(window.windowStart, windowMs, now)) {
       store.delete(key);
     }
   }
@@ -239,7 +243,7 @@ export const RateLimit = MakeMethodDecorator(
     const index = nextFreeIndex(meta, key);
     SetParameterProvider(target, key, index, (context) => {
       const now = Date.now();
-      if (now - lastSweep >= windowMs) {
+      if (isElapsed(lastSweep, windowMs, now)) {
         pruneExpired(store, windowMs, now);
         lastSweep = now;
       }

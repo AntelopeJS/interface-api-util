@@ -215,6 +215,25 @@ function describeDecorator(): void {
       assert.equal(provider(makeContext("2.2.2.2")), undefined);
     });
 
+    it("accepts requests again when the clock steps back", () => {
+      class Stepped extends Controller("rate-limit-clock") {
+        @RateLimit(1, WINDOW_MS)
+        handler() {}
+      }
+      const provider = guardProvider(Stepped);
+      const start = Date.now();
+      let now = start;
+      const realNow = Date.now;
+      Date.now = () => now;
+      try {
+        provider(makeContext("3.3.3.3"));
+        now = start - 60 * WINDOW_MS;
+        assert.equal(provider(makeContext("3.3.3.3")), undefined);
+      } finally {
+        Date.now = realNow;
+      }
+    });
+
     it("throws at decoration time when placed above its route decorator", () => {
       class Misordered extends Controller("rate-limit-misorder") {
         handler() {}
