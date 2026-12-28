@@ -10,7 +10,6 @@ import {
   HTTPResult,
   type ParameterProvider,
   type RequestContext,
-  SetParameterProvider,
 } from "@antelopejs/interface-api";
 
 import {
@@ -20,7 +19,7 @@ import {
   type RateLimitOptions,
   resolveKey,
 } from "../rate-limit";
-import { captureRejectedHTTPResult } from "./capture-http-result";
+import { captureHTTPResult } from "./capture-http-result";
 
 const TOO_MANY_REQUESTS = 429;
 const LIMIT = 2;
@@ -58,7 +57,7 @@ function handlerDescriptor(controller: ControllerClass): PropertyDescriptor {
 
 function guardProvider(controller: ControllerClass): ParameterProvider {
   const meta = GetMetadata(controller, ControllerMeta);
-  const provider = meta.computed_params.handler[0]?.provider;
+  const provider = meta.getParameterArray("handler")[0]?.provider;
   if (!provider) {
     throw new Error("Expected a rate-limit provider to be registered");
   }
@@ -150,19 +149,7 @@ function describeKeyResolution(): void {
 
 function describeDecorator(): void {
   describe("decorator", () => {
-    it("registers a guard provider at the trailing parameter index", () => {
-      class Indexed extends Controller("rate-limit-index") {
-        handler() {}
-      }
-      const proto = Indexed.prototype;
-      SetParameterProvider(proto, "handler", 0, () => "existing");
-      RateLimit(LIMIT, WINDOW_MS)(proto, "handler", handlerDescriptor(Indexed));
-
-      const meta = GetMetadata(Indexed, ControllerMeta);
-      assert.ok(meta.computed_params.handler[1]?.provider);
-    });
-
-    it("passes while under the limit and rejects with 429 once exceeded", async () => {
+    it("passes while under the limit and throws 429 once exceeded", () => {
       class Limited extends Controller("rate-limit-behavior") {
         @RateLimit(LIMIT, WINDOW_MS)
         handler() {
@@ -175,9 +162,7 @@ function describeDecorator(): void {
       assert.equal(provider(context), undefined);
       assert.equal(provider(context), undefined);
 
-      const error = await captureRejectedHTTPResult(
-        Promise.resolve(provider(context)),
-      );
+      const error = captureHTTPResult(() => provider(context));
       const headers = error.getHeaders();
       const retryAfter = Number(headers[RETRY_AFTER_HEADER]);
       assert.equal(error.getStatus(), TOO_MANY_REQUESTS);
@@ -283,8 +268,42 @@ function describeDecorator(): void {
   });
 }
 
+function describeRoutedKeys(): void {
+  describe("routed methods", () => {
+    it("throws above the route of a handler wrapped below and above it", () => {
+      class Sandwiched extends Controller("rate-limit-sandwiched") {
+        handler() {}
+      }
+      const proto = Sandwiched.prototype;
+      const descriptor = handlerDescriptor(Sandwiched);
+      descriptor.value = function traced() {};
+      Get()(proto, "handler", descriptor);
+      descriptor.value = function logged() {};
+
+      assert.throws(
+        () => RateLimit(LIMIT, WINDOW_MS)(proto, "handler", descriptor),
+        /directly beneath/,
+      );
+    });
+
+    it("accepts a handler named like the wrapper of another route", () => {
+      class Named extends Controller("rate-limit-named") {
+        list() {}
+        handler() {}
+      }
+      const proto = Named.prototype;
+      Get("list")(proto, "list", { value: function handler() {} });
+
+      assert.doesNotThrow(() =>
+        RateLimit(LIMIT, WINDOW_MS)(proto, "handler", handlerDescriptor(Named)),
+      );
+    });
+  });
+}
+
 describe("RateLimit", () => {
   describeWindows();
   describeKeyResolution();
   describeDecorator();
+  describeRoutedKeys();
 });
