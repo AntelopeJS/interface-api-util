@@ -5,11 +5,11 @@ import {
 } from "@antelopejs/interface-core/decorators";
 import {
   ControllerMeta,
-  getRegisteredRouteHandlers,
   HTTPResult,
   type RequestContext,
-  SetParameterProvider,
 } from "@antelopejs/interface-api";
+
+import { declareGuard, isRouted } from "./route-guards";
 
 const TOO_MANY_REQUESTS = 429;
 const DEFAULT_MESSAGE = "Too many requests";
@@ -159,31 +159,10 @@ function getControllerMeta(target: DecoratorTarget): ControllerMeta {
   return GetMetadata(target.constructor, ControllerMeta);
 }
 
-function assertGuardWiringOrder(
-  meta: ControllerMeta,
-  key: PropertyKey,
-  descriptor: PropertyDescriptor,
-): void {
-  const name = String(key);
-  const alreadyRouted = getRegisteredRouteHandlers().some(
-    ({ handler }) =>
-      handler.properties === meta.computed_props &&
-      (handler.callback === descriptor.value || handler.callback.name === name),
-  );
-  if (alreadyRouted) {
+function assertGuardWiringOrder(meta: ControllerMeta, key: PropertyKey): void {
+  if (isRouted(meta, key)) {
     throw new Error(ORDERING_ERROR);
   }
-}
-
-function nextFreeIndex(meta: ControllerMeta, key: PropertyKey): number {
-  const params = meta.computed_params[key];
-  if (!params) {
-    return 0;
-  }
-  const indices = Object.keys(params).map((value) =>
-    Number.parseInt(value, 10),
-  );
-  return indices.length === 0 ? 0 : Math.max(...indices) + 1;
 }
 
 /**
@@ -194,11 +173,14 @@ function nextFreeIndex(meta: ControllerMeta, key: PropertyKey): number {
  * `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset`
  * (epoch seconds) headers so clients can self-pace. Once the count exceeds
  * `limit`, the guard rejects with an `HTTPResult` with status `429` (adding a
- * `Retry-After` header) and the handler does not run. The guard rejects rather
- * than throwing so that a body read another parameter already started is
- * still awaited, and its failure is handled with the request. Elapsed
+ * `Retry-After` header) and the handler does not run. The guard runs before
+ * the handler's parameters, so a request that a parameter refuses still counts.
+ * A controller property or a `@Prefix` handler runs before the guard: a request
+ * that one of those refuses does not count. Elapsed
  * windows are pruned periodically, so the store is bounded by the keys seen
- * within a single window (counts are not shared across processes).
+ * within a single window (counts are not shared across processes). A child
+ * controller keeps the guards of a handler it overrides, unless the override
+ * declares its own.
  *
  * Place `@RateLimit` **directly beneath** the route decorator. The route
  * decorator captures the handler's parameters when it is applied, so a
@@ -208,7 +190,7 @@ function nextFreeIndex(meta: ControllerMeta, key: PropertyKey): number {
  * @param limit Maximum number of requests allowed per window
  * @param windowMs Window duration in milliseconds
  * @param options Optional custom key function and `429` message
- * @throws {HTTPResult} Status `429` when the limit is exceeded, as a rejection
+ * @throws {HTTPResult} Status `429` when the limit is exceeded
  * @throws {Error} At decoration time if placed above its route decorator
  *
  * Example:
@@ -233,7 +215,7 @@ export const RateLimit = MakeMethodDecorator(
   (
     target,
     key,
-    descriptor,
+    _descriptor,
     ...[limit, windowMs, options]: [
       limit: number,
       windowMs: number,
@@ -242,11 +224,10 @@ export const RateLimit = MakeMethodDecorator(
   ) => {
     const resolvedOptions = options ?? {};
     const meta = getControllerMeta(target);
-    assertGuardWiringOrder(meta, key, descriptor);
+    assertGuardWiringOrder(meta, key);
     const store = new Map<string, RateLimitWindow>();
     let lastSweep = 0;
-    const index = nextFreeIndex(meta, key);
-    SetParameterProvider(target, key, index, (context) => {
+    declareGuard(meta, key, (context) => {
       const now = Date.now();
       if (isElapsed(lastSweep, windowMs, now)) {
         pruneExpired(store, windowMs, now);
@@ -260,14 +241,11 @@ export const RateLimit = MakeMethodDecorator(
         now,
       );
       if (!decision.allowed) {
-        return Promise.reject(
-          buildLimitResult(limit, decision, now, resolvedOptions),
-        );
+        throw buildLimitResult(limit, decision, now, resolvedOptions);
       }
       if (context.response) {
         applyRateLimitHeaders(context.response, limit, decision, now);
       }
-      return undefined;
     });
   },
 );

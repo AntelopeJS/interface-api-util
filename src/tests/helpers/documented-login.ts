@@ -59,8 +59,8 @@ export function loginGuard(example: string): ParameterProvider {
     (controller: ControllerClass) => controllers.push(controller),
   );
   const [controller] = controllers;
-  const params = GetMetadata(controller, ControllerMeta).computed_params;
-  const provider = Object.values(params.login ?? {})[0]?.provider;
+  const meta = GetMetadata(controller, ControllerMeta);
+  const provider = meta.getParameterArray("login")[0]?.provider;
   assert.ok(provider, "The example has no rate-limited login route");
   return provider;
 }

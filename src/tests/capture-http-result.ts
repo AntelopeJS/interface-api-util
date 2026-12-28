@@ -31,17 +31,3 @@ export function captureHTTPResult(action: () => void): HTTPResult {
   }
   throw new Error("Expected the action to throw");
 }
-
-export async function captureRejectedHTTPResult(
-  outcome: Promise<unknown>,
-): Promise<HTTPResult> {
-  try {
-    await outcome;
-  } catch (error: unknown) {
-    if (isHTTPResult(error)) {
-      return error;
-    }
-    throw error;
-  }
-  throw new Error("Expected the outcome to reject");
-}

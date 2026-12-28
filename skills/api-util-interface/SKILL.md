@@ -79,8 +79,9 @@ class MembersController extends Controller("members") {
   validator receives it at that type (a `Buffer` body needs no cast). A validator taking a wider
   type (`schema.parse`) fits; one taking a narrower type than the body is a compile error, unless the body is typed `any`.
 - `RateLimit(limit, windowMs, options?)` — fixed-window counter per key; over-limit requests are answered
-  with a 429 `HTTPResult` (with `Retry-After`) and the handler does not run. The guard rejects
-  rather than throwing, so a body read another parameter started is still awaited. Successful responses get
+  with a 429 `HTTPResult` (with `Retry-After`) and the handler does not run. The guard runs before
+  the handler's parameters, so refused attempts count. A controller property or `@Prefix` that refuses
+  runs earlier and is not counted. Successful responses get
   `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` (epoch seconds) headers.
 
 ## Gotchas

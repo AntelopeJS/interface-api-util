@@ -12,14 +12,14 @@ importers:
   .:
     devDependencies:
       '@antelopejs/api':
-        specifier: ~1.9.0
-        version: 1.9.0(@antelopejs/core@1.26.3(mocha@12.0.3))
+        specifier: ~1.10.0
+        version: 1.10.0(@antelopejs/core@1.27.1(mocha@12.0.3))
       '@antelopejs/core':
-        specifier: ~1.26.0
-        version: 1.26.3(mocha@12.0.3)
+        specifier: ~1.27.1
+        version: 1.27.1(mocha@12.0.3)
       '@antelopejs/interface-api':
-        specifier: ~0.4.0
-        version: 0.4.0(@antelopejs/interface-core@0.5.5)
+        specifier: ~0.5.0
+        version: 0.5.0(@antelopejs/interface-core@0.5.5)
       '@antelopejs/interface-core':
         specifier: ~0.5.1
         version: 0.5.5
@@ -65,18 +65,18 @@ importers:
 
 packages:
 
-  '@antelopejs/api@1.9.0':
-    resolution: {integrity: sha512-IRhEq+9Mt4UalpM//xofgzsLIyR7apHv/SUp57o6YohM/sKWsWqyTNNkoOPDDVKEjKyGvXcGzzVpy8BM26YO/g==}
+  '@antelopejs/api@1.10.0':
+    resolution: {integrity: sha512-9qv6NKkbC8lZCnnXS0Zf97MNkeJGrFfOSEpHTLiwqHfVNfV51gA9ixRzF9tpubtEWYcLVTaOqxfjj1hKrBPUNg==}
     engines: {node: '>=24'}
     peerDependencies:
-      '@antelopejs/core': ~1.26.0
+      '@antelopejs/core': ~1.27.0
     peerDependenciesMeta:
       '@antelopejs/core':
         optional: true
 
-  '@antelopejs/core@1.26.3':
-    resolution: {integrity: sha512-ZOztrO6xJEKMLn+BeaDHOkp2zZ0U3gFuKzSYDLot6nPkoqpuneVqVzVzCXt0kMQk0cGtroPOe8n9NoMTXwkjMg==}
-    engines: {node: '>=22.12.0'}
+  '@antelopejs/core@1.27.1':
+    resolution: {integrity: sha512-GlpgXhcWE9LWaSZ5y93DQ/qnY3kse83CpfSo7fU51PUOxQVJMQ8Wn/6Qykl/rPanvHO5svwzdx3Jf0PpXd+seA==}
+    engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
       mocha: ^11.0.0 || ^12.0.0
@@ -84,13 +84,24 @@ packages:
       mocha:
         optional: true
 
-  '@antelopejs/interface-api@0.4.0':
-    resolution: {integrity: sha512-bjUzzGUuyMhRF8T0MDllVz3E4lREVvcxJxaICJWSUbPGOIGn+eb/OJZryUcVcgyEigq8/s+whXhZM1fMMzMzOA==}
+  '@antelopejs/interface-api@0.4.2':
+    resolution: {integrity: sha512-OkMPpBeGblOM/CP3W47fkHUQinBpotwDmFkbG8zT10PuhfFbBbzyuSUQgxp8418UQMYHHzyAlHQ76yfVSlNCnw==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@antelopejs/interface-core': ~0.5.1
+
+  '@antelopejs/interface-api@0.5.0':
+    resolution: {integrity: sha512-0scKCZUS0WdfLOlmkltL5fE9SFP6yi96dZFHEs8RC/KxHQVIGdCwMQh0IVTyoWL9FpZHmXEpuYtQ+hnHRztD5g==}
+    engines: {node: '>=24'}
     peerDependencies:
       '@antelopejs/interface-core': ~0.5.1
 
   '@antelopejs/interface-core@0.5.5':
     resolution: {integrity: sha512-khzVzBLunqGrLZh9A76NEq5kkUKcCbdvvknd8n2aBuTCaoYOLmUCAOegEchUHom705Fpq+I77WAI6wuJLBbDFg==}
+
+  '@antelopejs/interface-core@0.5.7':
+    resolution: {integrity: sha512-XToS1Q8kbtX/c9REh9ggL6XLeZtDkkVerIddE7jkKU5KOnLuyHtDeC3nECeiRf5qjgqlR6kfbbVqsC4hWeGH6A==}
+    engines: {node: '>=24'}
 
   '@antelopejs/tooling-configs@0.12.2':
     resolution: {integrity: sha512-CutgzDAAFqZZF/5TgdActYSPyui4GY3VzHodPvooaTOHfowL5573mR1Ok4NXF6J3hZc2e92iP1ppDDY1kw8Wew==}
@@ -2410,22 +2421,22 @@ packages:
 
 snapshots:
 
-  '@antelopejs/api@1.9.0(@antelopejs/core@1.26.3(mocha@12.0.3))':
+  '@antelopejs/api@1.10.0(@antelopejs/core@1.27.1(mocha@12.0.3))':
     dependencies:
-      '@antelopejs/interface-api': 0.4.0(@antelopejs/interface-core@0.5.5)
+      '@antelopejs/interface-api': 0.4.2(@antelopejs/interface-core@0.5.5)
       '@antelopejs/interface-api-util': 'link:'
       '@antelopejs/interface-core': 0.5.5
       reflect-metadata: 0.2.2
       ws: 8.23.4
     optionalDependencies:
-      '@antelopejs/core': 1.26.3(mocha@12.0.3)
+      '@antelopejs/core': 1.27.1(mocha@12.0.3)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@antelopejs/core@1.26.3(mocha@12.0.3)':
+  '@antelopejs/core@1.27.1(mocha@12.0.3)':
     dependencies:
-      '@antelopejs/interface-core': 0.5.5
+      '@antelopejs/interface-core': 0.5.7
       '@clack/prompts': 1.9.0
       '@types/proper-lockfile': 4.1.4
       commander: 13.1.0
@@ -2441,11 +2452,19 @@ snapshots:
     optionalDependencies:
       mocha: 12.0.3
 
-  '@antelopejs/interface-api@0.4.0(@antelopejs/interface-core@0.5.5)':
+  '@antelopejs/interface-api@0.4.2(@antelopejs/interface-core@0.5.5)':
+    dependencies:
+      '@antelopejs/interface-core': 0.5.5
+
+  '@antelopejs/interface-api@0.5.0(@antelopejs/interface-core@0.5.5)':
     dependencies:
       '@antelopejs/interface-core': 0.5.5
 
   '@antelopejs/interface-core@0.5.5':
+    dependencies:
+      reflect-metadata: 0.2.2
+
+  '@antelopejs/interface-core@0.5.7':
     dependencies:
       reflect-metadata: 0.2.2
 
