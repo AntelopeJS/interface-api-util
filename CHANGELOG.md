@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.5.0
+
+[compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.4.1...v0.5.0)
+
+### 🩹 Fixes
+
+- Keep validator responses and close rate-limit edge cases (w682491ed-80) ([#134](https://github.com/AntelopeJS/interface-api-util/pull/134))
+- **validation:** Answer a thrown value that has no string form (w682491ed-80) ([#137](https://github.com/AntelopeJS/interface-api-util/pull/137))
+- **rate-limit:** Count and place limits the same way on every handler ([#138](https://github.com/AntelopeJS/interface-api-util/pull/138))
+
+### 🏡 Chore
+
+- **deps:** Update non-major dependencies ([#136](https://github.com/AntelopeJS/interface-api-util/pull/136))
+
+### 🤖 CI
+
+- Skip the consumer builds on a test-only change ([#135](https://github.com/AntelopeJS/interface-api-util/pull/135))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.4.1
 
 [compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.4.0...v0.4.1)
