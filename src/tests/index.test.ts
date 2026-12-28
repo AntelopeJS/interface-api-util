@@ -65,6 +65,14 @@ function refuseSilently(): undefined {
   return undefined;
 }
 
+function throwBareObject(): never {
+  throw Object.create(null);
+}
+
+function mapErrorMessage(error: Error): string {
+  return String(error);
+}
+
 describe("API Util Interface", () => {
   describe("assert", () => {
     it("returns when the condition is truthy", () => {
@@ -120,6 +128,20 @@ describe("API Util Interface", () => {
       assert.equal(httpError.getStatus(), 404);
       assert.equal(httpError.getBody(), "User not found");
     });
+
+    for (const [path, errorFunc, body] of [
+      ["without an error handler", undefined, "[object Object]"],
+      ["with an error handler", mapErrorMessage, "Error: [object Object]"],
+    ] as const) {
+      it(`answers 400 to a thrown value that has no string form, ${path}`, () => {
+        const httpError = captureHTTPResult(() =>
+          assertValidation(MALFORMED_BODY, throwBareObject, errorFunc),
+        );
+
+        assert.equal(httpError.getStatus(), BAD_REQUEST_CODE);
+        assert.equal(httpError.getBody(), body);
+      });
+    }
 
     it("applies custom error mapper and status code", () => {
       const httpError = captureHTTPResult(() =>
