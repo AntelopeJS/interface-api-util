@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.1
+
+[compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.5.0...v0.5.1)
+
+### 🩹 Fixes
+
+- **tests:** Read the RateLimit example from the published types ([#139](https://github.com/AntelopeJS/interface-api-util/pull/139))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v0.5.0
 
 [compare changes](https://github.com/AntelopeJS/interface-api-util/compare/v0.4.1...v0.5.0)
