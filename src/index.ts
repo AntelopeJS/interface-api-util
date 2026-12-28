@@ -84,9 +84,16 @@ export function assertValidation<T, Input = unknown>(
     if (IsHTTPResult(e)) {
       throw e;
     }
+    const asText = (): string => {
+      try {
+        return String(e);
+      } catch {
+        return Object.prototype.toString.call(e);
+      }
+    };
     const errObj = errorFunc
-      ? errorFunc(e instanceof Error ? e : new Error(String(e)))
-      : String(e);
+      ? errorFunc(e instanceof Error ? e : new Error(asText()))
+      : asText();
     throw new HTTPResult(code, errObj);
   }
 }
