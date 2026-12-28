@@ -34,7 +34,7 @@ export function docsExample(heading: string): string {
 
 /** The login route of the `RateLimit` TSDoc, in a controller. */
 export function tsdocExample(): string {
-  const source = readFileSync(path.join(ROOT, "src/rate-limit.ts"), "utf8");
+  const source = readFileSync(path.join(ROOT, "dist/rate-limit.d.ts"), "utf8");
   const [route] =
     / \* @Post\("[^"]*login"\)[\s\S]*?\n \* \}\n/.exec(source) ?? [];
   assert.ok(route, "No login route in the RateLimit documentation");
