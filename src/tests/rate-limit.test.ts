@@ -1,6 +1,4 @@
 import assert from "node:assert";
-import { IncomingMessage, ServerResponse } from "node:http";
-import { Socket } from "node:net";
 import { GetMetadata } from "@antelopejs/interface-core";
 import {
   Controller,
@@ -9,7 +7,6 @@ import {
   Get,
   HTTPResult,
   type ParameterProvider,
-  type RequestContext,
 } from "@antelopejs/interface-api";
 
 import {
@@ -20,6 +17,7 @@ import {
   resolveKey,
 } from "../rate-limit";
 import { captureHTTPResult } from "./capture-http-result";
+import { fakeContext as makeContext } from "./helpers/request-context";
 
 const TOO_MANY_REQUESTS = 429;
 const LIMIT = 2;
@@ -30,19 +28,6 @@ const RATELIMIT_REMAINING_HEADER = "X-RateLimit-Remaining";
 const RATELIMIT_RESET_HEADER = "X-RateLimit-Reset";
 
 type WindowStore = Parameters<typeof hitWindow>[0];
-
-function makeContext(remoteAddress?: string): RequestContext {
-  const socket = new Socket();
-  Object.defineProperty(socket, "remoteAddress", { value: remoteAddress });
-  const rawRequest = new IncomingMessage(socket);
-  return {
-    rawRequest,
-    rawResponse: new ServerResponse(rawRequest),
-    url: new URL("http://localhost/"),
-    routeParameters: {},
-    response: new HTTPResult(),
-  };
-}
 
 function handlerDescriptor(controller: ControllerClass): PropertyDescriptor {
   const descriptor = Object.getOwnPropertyDescriptor(

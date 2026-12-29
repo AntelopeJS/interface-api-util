@@ -25,6 +25,12 @@ export class GuardedUpload extends Controller("/rate-limit-http") {
   upload(@JSONBody(BODY_LIMIT_BYTES) body: unknown) {
     return new HTTPResult(200, JSON.stringify(body));
   }
+
+  @Post("headers")
+  @RateLimit(2, 60_000)
+  headers() {
+    return new HTTPResult(200, "ok");
+  }
 }
 
 function checkKey({ rawRequest }: RequestContext) {
@@ -190,6 +196,22 @@ describe("RateLimit over HTTP", () => {
       ]);
     });
   }
+
+  it("emits rate-limit headers on a successful HTTP response", async () => {
+    const first = await fetch(`${SERVER}/rate-limit-http/headers`, {
+      method: "POST",
+    });
+    const second = await fetch(`${SERVER}/rate-limit-http/headers`, {
+      method: "POST",
+    });
+
+    assert.equal(first.status, 200);
+    assert.equal(first.headers.get("x-ratelimit-limit"), "2");
+    assert.equal(first.headers.get("x-ratelimit-remaining"), "1");
+    assert.ok(Number(first.headers.get("x-ratelimit-reset")) > 0);
+    assert.equal(second.status, 200);
+    assert.equal(second.headers.get("x-ratelimit-remaining"), "0");
+  });
 
   it("answers 429 without leaving the failed body read unhandled", async () => {
     const rejections = collectUnhandledRejections();

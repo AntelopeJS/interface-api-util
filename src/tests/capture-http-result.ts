@@ -1,30 +1,10 @@
-import type { HTTPResult } from "@antelopejs/interface-api";
-
-/**
- * Whether `value` is an `HTTPResult`, whichever copy of the interface package built it.
- */
-function isHTTPResult(value: unknown): value is HTTPResult {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "getStatus" in value &&
-    typeof value.getStatus === "function" &&
-    "getBody" in value &&
-    typeof value.getBody === "function" &&
-    "getContentType" in value &&
-    typeof value.getContentType === "function" &&
-    "getHeaders" in value &&
-    typeof value.getHeaders === "function" &&
-    "sendResponse" in value &&
-    typeof value.sendResponse === "function"
-  );
-}
+import { type HTTPResult, IsHTTPResult } from "@antelopejs/interface-api";
 
 export function captureHTTPResult(action: () => void): HTTPResult {
   try {
     action();
   } catch (error: unknown) {
-    if (isHTTPResult(error)) {
+    if (IsHTTPResult(error)) {
       return error;
     }
     throw error;

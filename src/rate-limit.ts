@@ -243,9 +243,7 @@ export const RateLimit = MakeMethodDecorator(
       if (!decision.allowed) {
         throw buildLimitResult(limit, decision, now, resolvedOptions);
       }
-      if (context.response) {
-        applyRateLimitHeaders(context.response, limit, decision, now);
-      }
+      applyRateLimitHeaders(context.response, limit, decision, now);
     });
   },
 );
