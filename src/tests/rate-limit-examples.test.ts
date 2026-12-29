@@ -1,10 +1,7 @@
 import assert from "node:assert";
-import { IncomingMessage, ServerResponse } from "node:http";
-import { Socket } from "node:net";
-import {
-  HTTPResult,
-  type ParameterProvider,
-  type RequestContext,
+import type {
+  ParameterProvider,
+  RequestContext,
 } from "@antelopejs/interface-api";
 
 import {
@@ -12,6 +9,7 @@ import {
   loginGuard,
   tsdocExample,
 } from "./helpers/documented-login";
+import { fakeContext } from "./helpers/request-context";
 
 const LOGIN_LIMIT = 5;
 const PROXY_ADDRESS = "10.0.0.1";
@@ -21,17 +19,7 @@ function loginContext(
   tenant: string,
   forwardedFor?: string,
 ): RequestContext {
-  const socket = new Socket();
-  Object.defineProperty(socket, "remoteAddress", { value: address });
-  const rawRequest = new IncomingMessage(socket);
-  if (forwardedFor) rawRequest.headers["x-forwarded-for"] = forwardedFor;
-  return {
-    rawRequest,
-    rawResponse: new ServerResponse(rawRequest),
-    url: new URL("http://localhost/"),
-    routeParameters: { tenant },
-    response: new HTTPResult(),
-  };
+  return fakeContext(address, { tenant }, forwardedFor);
 }
 
 /** Whether the guard lets the request through. */
